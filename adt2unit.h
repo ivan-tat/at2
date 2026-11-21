@@ -189,7 +189,7 @@ extern uint8_t    retrig_table2[20]; // HINT: (FPC) start index 1
 extern struct tremor_table_t { int16_t pos; uint16_t volume; }
                   tremor_table [20], // HINT: (FPC) start index 1
                   tremor_table2[20]; // HINT: (FPC) start index 1
-extern uint8_t    panning_table[20]; // HINT: (FPC) start index 1
+extern uint8_t    panning_table[20]; // 0=center, 1=left, 2=right // HINT: (FPC) start index 1
 extern uint16_t   last_effect  [20]; // HINT: (FPC) start index 1
 extern uint16_t   last_effect2 [20]; // HINT: (FPC) start index 1
 extern uint8_t    volslide_type[20]; // HINT: (FPC) start index 1

@@ -128,6 +128,18 @@ static uint8_t dec2hex (uint8_t dec)
 #include "formats/rad/get_patterns_rad.c" // static
 #include "formats/rad/load_song_rad.c"
 
-#include "iloaders/s3m_file_loader.c"
+#include "formats/s3m.h"
+#include "formats/s3m/get_title_s3m.c" // static
+#include "formats/s3m/get_ins_name_s3m.c" // static
+#include "formats/s3m/get_pat_event_s3m.c" // static
+#include "formats/s3m/get_pat_order_s3m.c" // static
+#include "formats/s3m/is_chan_pan_avail_s3m.c" // static
+#include "formats/s3m/get_chan_pan_s3m.c" // static
+#include "formats/s3m/get_ins_fm_data_s3m.c" // static
+#include "formats/s3m/get_ins_data_s3m.c" // static
+#include "formats/s3m/load_instruments_s3m.c" // static
+#include "formats/s3m/fix_patterns_s3m.c" // static
+#include "formats/s3m/load_patterns_s3m.c" // static
+#include "formats/s3m/load_song_s3m.c"
 
 #include "iloaders/sat_file_loader.c"

@@ -29,17 +29,25 @@
 typedef uint8_t tGENERIC_IO_BUFFER[GENERIC_IO_BUFFER_SIZE]; // HINT: (FPC) start index 0
 
 typedef struct {
-  uint8_t AM_VIB_EG_modulator;
-  uint8_t AM_VIB_EG_carrier;
-  uint8_t KSL_VOLUM_modulator;
-  uint8_t KSL_VOLUM_carrier;
-  uint8_t ATTCK_DEC_modulator;
-  uint8_t ATTCK_DEC_carrier;
-  uint8_t SUSTN_REL_modulator;
-  uint8_t SUSTN_REL_carrier;
-  uint8_t WAVEFORM_modulator;
-  uint8_t WAVEFORM_carrier;
-  uint8_t FEEDBACK_FM;
+uint8_t AM_VIB_EG_modulator;    // bit 7: volume vibrato
+                                // bit 6: pitch vibrato
+                                // bit 5: sustain
+                                // bit 4: scale envelope
+                                // bits 3..0: frequency multiplier (0..15 -> 1/2, 1..15)
+  uint8_t AM_VIB_EG_carrier;    // same as modulator
+  uint8_t KSL_VOLUM_modulator;  // bits 6..7 (reverse order): key scale level (0..3 -> -, 1.5dB/oct., 3dB/oct., 6dB/oct.)
+                                // bits 5..0: 63-volume (0..63)
+  uint8_t KSL_VOLUM_carrier;    // same as modulator
+  uint8_t ATTCK_DEC_modulator;  // bits 7..4: attack (0..15)
+                                // bits 3..0: decay (0..15)
+  uint8_t ATTCK_DEC_carrier;    // same as modulator
+  uint8_t SUSTN_REL_modulator;  // bits 7..4: 15-sustain (0..15)
+                                // bits 3..0: release (0..15)
+  uint8_t SUSTN_REL_carrier;    // same as modulator
+  uint8_t WAVEFORM_modulator;   // bits 1..0: waveform select (0..3 -> sine, half-sine, abs-sine, pulse-sine)
+  uint8_t WAVEFORM_carrier;     // same as modulator
+  uint8_t FEEDBACK_FM;          // bits 3..1: feedback modulation factor (0..7 -> 0, 1/16, 1/8, 1/4, 1/2, 1, 2, 4)
+                                // bit 0: FM/AS (0..1 -> frequency modulation, additive synthesis)
 } tFM_INST_DATA; // 11 bytes
 
 typedef struct {

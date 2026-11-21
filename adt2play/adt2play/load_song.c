@@ -39,7 +39,7 @@
   if      (result ==  0) return MODNAME_RAD;
   else if (result <= -3) return result;
 
-  result = s3m_file_loader (fname, NULL, NULL, error);
+  result = load_song_s3m (fname, NULL, NULL, error);
   if      (result ==  0) return MODNAME_S3M;
   else if (result <= -3) return result;
 
