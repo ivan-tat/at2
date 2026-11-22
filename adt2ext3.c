@@ -40,7 +40,7 @@
 
 /*** used in many loaders ***/
 
-#include "iloaders/next_progress_step.c" // static
+#include "formats/next_progress_step.c" // static
 
 #if !ADT2PLAY
 #include "formats/_block_sizes_crc16.c" // static
