@@ -29,7 +29,7 @@
 typedef uint8_t tGENERIC_IO_BUFFER[GENERIC_IO_BUFFER_SIZE]; // HINT: (FPC) start index 0
 
 typedef struct {
-uint8_t AM_VIB_EG_modulator;    // bit 7: volume vibrato
+  uint8_t AM_VIB_EG_modulator;  // bit 7: volume vibrato
                                 // bit 6: pitch vibrato
                                 // bit 5: sustain
                                 // bit 4: scale envelope

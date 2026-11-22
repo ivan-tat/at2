@@ -142,4 +142,14 @@ static uint8_t dec2hex (uint8_t dec)
 #include "formats/s3m/load_patterns_s3m.c" // static
 #include "formats/s3m/load_song_s3m.c"
 
-#include "iloaders/sat_file_loader.c"
+#include "formats/sat.h"
+#include "formats/sat/get_ins_fm_data_sat.c" // static
+#include "formats/sat/get_ins_data_sat.c" // static
+#include "formats/sat/get_ins_name_sat.c" // static
+#include "formats/sat/get_pat_order_sat.c" // static
+#include "formats/sat/get_pat_event_effect_sat.c" // static
+#include "formats/sat/get_pat_event_sat_v1.c" // static
+#include "formats/sat/load_patterns_sat_v1.c" // static
+#include "formats/sat/get_pat_event_sat_v8.c" // static
+#include "formats/sat/load_patterns_sat_v8.c" // static
+#include "formats/sat/load_song_sat.c"

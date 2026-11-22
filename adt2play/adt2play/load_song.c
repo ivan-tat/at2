@@ -47,7 +47,7 @@
   if      (result ==  0) return MODNAME_FMK;
   else if (result <= -3) return result;
 
-  result = sat_file_loader (fname, NULL, NULL, error);
+  result = load_song_sat (fname, NULL, NULL, error);
   if      (result ==  0) return MODNAME_SAT_0;
   else if (result ==  1) return MODNAME_SAT_1;
   else if (result <= -3) return result;

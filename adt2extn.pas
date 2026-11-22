@@ -5705,7 +5705,7 @@ _jmp1:
       fade_out_playback (false);
       stop_playing;
     end;
-    loader_status := sat_file_loader (songdata_source, progress, state, error);
+    loader_status := load_song_sat (songdata_source, progress, state, error);
     if (loader_status < 0) then
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' SAT/SA2 Loader '), 1)
     else
