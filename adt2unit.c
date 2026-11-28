@@ -346,6 +346,9 @@ uint8_t  voice_table_backup  [20];
 uint8_t  flag_4op_backup;
 struct status_backup_t status_backup;
 
+#include "adt2unit/set_default_ins_name_if_needed.c"
+#include "adt2unit/apply_instrument.c"
+
 #include "adt2unit/set_pattern_data.c"
 #include "adt2unit/set_pattern_name.c"
 #include "adt2unit/is_pattern_marked.c"

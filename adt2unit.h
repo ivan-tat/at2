@@ -345,6 +345,9 @@ extern struct status_backup_t {
   tPLAY_STATUS play_status;
 } status_backup;
 
+void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname);
+void apply_instrument (tFIXED_SONGDATA *song, uint8_t idx, temp_instrument_t *src);
+
 void set_pattern_data (tFIXED_SONGDATA *song, uint8_t idx, tRAW_PATTERN_DATA *data);
 void set_pattern_name (tFIXED_SONGDATA *song, uint8_t idx, String *name, String *def_name);
 bool is_pattern_marked (tFIXED_SONGDATA *song, uint8_t idx);

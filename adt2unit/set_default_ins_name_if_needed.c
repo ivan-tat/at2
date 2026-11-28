@@ -1,10 +1,10 @@
 // This file is part of Adlib Tracker II (AT2).
 //
 // SPDX-FileType: SOURCE
-// SPDX-FileCopyrightText: 2014-2025 The Adlib Tracker 2 Authors
+// SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/*static*/ void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname)
+void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname)
 {
   if (!dst->four_op ?    (Length (dst->ins1.name) == 0)
                     :    (Length (dst->ins1.name) == 0)

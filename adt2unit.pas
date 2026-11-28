@@ -339,6 +339,8 @@ var
                    replay_forbidden: Boolean;
                    play_status: tPLAY_STATUS;
                  end; cvar; external;
+
+procedure apply_instrument (song: pFIXED_SONGDATA; idx: Byte; var src: temp_instrument_t); cdecl; external;
 {$ENDIF} // NOT DEFINED(ADT2PLAY)
 
 function  nFreq(note: Byte): Word; cdecl; external;

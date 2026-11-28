@@ -29,8 +29,6 @@ uses
 {$I formats/patterns.inc}
 {$I formats/instruments.inc}
 
-procedure apply_instrument (idx: Byte; var src: temp_instrument_t); cdecl; external;
-
 procedure test_instrument_alt (chan: Byte; fkey: Word; loadMacros: Boolean; bankSelector: Boolean; loadArpVib: Boolean; test_ins1, test_ins2: Byte); cdecl; external;
 procedure test_instrument_alt2 (var src: temp_instrument_t; chan: Byte; fkey: Word); cdecl; external;
 {$ENDIF} // NOT DEFINED(ADT2PLAY)

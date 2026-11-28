@@ -5470,6 +5470,7 @@ procedure show_song_description (desc: Pointer; width, height: Byte); cdecl; ext
 function FILE_open(masks: String; loadBankPossible: Boolean): Byte;
 
 var
+  song: pFIXED_SONGDATA;
   desc: Pointer; // song description
   fname,temps: String;
   mpos,index: Byte;
@@ -5492,6 +5493,7 @@ label _jmp1;
 begin
   _dbg_enter ({$I %FILE%}, 'FILE_open');
 
+  song := @songdata;
   desc := NIL;
   flag := BYTE_NULL;
   old_play_status := play_status;
@@ -5500,10 +5502,10 @@ begin
   else mpos := 2;
 
   For index := 1 to 255 do
-    temp_marks[index] := songdata.instr_names[index][1];
+    temp_marks[index] := song^.instr_names[index][1];
 
   For index := 0 to $7f do
-    temp_marks2[index] := songdata.pattern_names[index][1];
+    temp_marks2[index] := song^.pattern_names[index][1];
 
 _jmp1:
   If _force_program_quit then
@@ -5557,7 +5559,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' A2M Loader '), 1)
     else
     begin
-      adjust_macro_speedup_with_notice (@songdata, ' A2M Loader ');
+      adjust_macro_speedup_with_notice (song, ' A2M Loader ');
       load_flag := 1;
     end;
   end else If (Lower(ExtOnly(fname)) = 'a2t') then
@@ -5567,7 +5569,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' A2T Loader '), 1)
     else
     begin
-      adjust_macro_speedup_with_notice (@songdata, ' A2T Loader ');
+      adjust_macro_speedup_with_notice (song, ' A2T Loader ');
       load_flag := 1;
     end;
   end else If (Lower(ExtOnly(fname)) = 'a2p') then
@@ -5717,7 +5719,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' A2I Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end
@@ -5727,7 +5729,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' A2F Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end;
@@ -5783,7 +5785,7 @@ _jmp1:
     begin
       if (loader_status = 0) then
       begin
-        apply_instrument (current_inst - 1, temp_instrument);
+        apply_instrument (song, current_inst - 1, temp_instrument);
         load_flag := 1;
       end;
     end;
@@ -5794,7 +5796,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' CIF Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end
@@ -5807,7 +5809,7 @@ _jmp1:
     begin
       if (loader_status = 0) then
       begin
-        apply_instrument (current_inst - 1, temp_instrument);
+        apply_instrument (song, current_inst - 1, temp_instrument);
         load_flag := 1;
       end;
     end;
@@ -5818,7 +5820,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' FIN Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end
@@ -5831,7 +5833,7 @@ _jmp1:
     begin
       if (loader_status = 0) then
       begin
-        apply_instrument (current_inst - 1, temp_instrument);
+        apply_instrument (song, current_inst - 1, temp_instrument);
         load_flag := 1;
       end;
     end;
@@ -5842,7 +5844,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' INS Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end
@@ -5852,7 +5854,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' SBI Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end
@@ -5862,7 +5864,7 @@ _jmp1:
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' SGI Loader '), 1)
     else
     begin
-      apply_instrument (current_inst - 1, temp_instrument);
+      apply_instrument (song, current_inst - 1, temp_instrument);
       load_flag := 1;
     end;
   end;
@@ -5925,7 +5927,7 @@ _jmp1:
                              '~Y~UP$~N~OPE$',' PATTERN EDiTOR ',1);
 
              If (dl_environment.keystroke <> kESC) and (index = 1) then
-             else If (dl_environment.keystroke <> kESC) then init_songdata (songdata);
+             else If (dl_environment.keystroke <> kESC) then init_songdata (song^);
            end;
 
       1: begin
@@ -5963,20 +5965,20 @@ _jmp1:
                                  '~Y~UP$~N~OPE$',' PATTERN EDiTOR ',1);
 
                  If (dl_environment.keystroke <> kESC) and (index = 1) then
-                 else If (dl_environment.keystroke <> kESC) then init_songdata (songdata);
+                 else If (dl_environment.keystroke <> kESC) then init_songdata (song^);
                end;
 
-           speed_update    := BOOLEAN(songdata.common_flag AND 1);
-           lockvol         := BOOLEAN(songdata.common_flag SHR 1 AND 1);
-           lockVP          := BOOLEAN(songdata.common_flag SHR 2 AND 1);
-           tremolo_depth   :=         songdata.common_flag SHR 3 AND 1;
-           vibrato_depth   :=         songdata.common_flag SHR 4 AND 1;
-           panlock         := BOOLEAN(songdata.common_flag SHR 5 AND 1);
-           percussion_mode := BOOLEAN(songdata.common_flag SHR 6 AND 1);
-           volume_scaling  := BOOLEAN(songdata.common_flag SHR 7 AND 1);
+           speed_update    := BOOLEAN(song^.common_flag AND 1);
+           lockvol         := BOOLEAN(song^.common_flag SHR 1 AND 1);
+           lockVP          := BOOLEAN(song^.common_flag SHR 2 AND 1);
+           tremolo_depth   :=         song^.common_flag SHR 3 AND 1;
+           vibrato_depth   :=         song^.common_flag SHR 4 AND 1;
+           panlock         := BOOLEAN(song^.common_flag SHR 5 AND 1);
+           percussion_mode := BOOLEAN(song^.common_flag SHR 6 AND 1);
+           volume_scaling  := BOOLEAN(song^.common_flag SHR 7 AND 1);
 
-           mark_line := songdata.bpm_data.rows_per_beat;
-           IRQ_freq_shift := songdata.bpm_data.tempo_finetune;
+           mark_line := song^.bpm_data.rows_per_beat;
+           IRQ_freq_shift := song^.bpm_data.tempo_finetune;
 
            current_tremolo_depth := tremolo_depth;
            current_vibrato_depth := vibrato_depth;
@@ -5997,15 +5999,15 @@ _jmp1:
            init_buffers;
            If (Lower(ExtOnly(fname)) <> 'a2p') then
              For index := 1 to 255 do
-               songdata.instr_names[index] :=
+               song^.instr_names[index] :=
                  ' iNS_'+byte2hex(index)+#247' '+
-                 Copy(songdata.instr_names[index],10,32);
+                 Copy(song^.instr_names[index],10,32);
 
            If (Lower(ExtOnly(fname)) <> 'a2p') then
              For index := 0 to $7f do
-               songdata.pattern_names[index] :=
+               song^.pattern_names[index] :=
                  ' PAT_'+byte2hex(index)+'  '#247' '+
-                 Copy(songdata.pattern_names[index],12,30);
+                 Copy(song^.pattern_names[index],12,30);
 
            If NOT quick_cmd then
              begin
@@ -6073,9 +6075,9 @@ _jmp1:
              end
            else begin
                   For index := 1 to 255 do
-                     songdata.instr_names[index][1] := temp_marks[index];
+                     song^.instr_names[index][1] := temp_marks[index];
                   For index := 0 to $7f do
-                     songdata.pattern_names[index][1] := temp_marks2[index];
+                     song^.pattern_names[index][1] := temp_marks2[index];
                 end;
 
            reset_player;
@@ -6084,12 +6086,12 @@ _jmp1:
                  NOT (shift_pressed and (mpos = 1) and (load_flag <> BYTE_NULL) and NOT quick_cmd and
                                         (old_play_status = isPlaying)) then
                 POSITIONS_reset;
-           songdata_crc := Update32(songdata,SizeOf(songdata),0);
+           songdata_crc := Update32(song^,SizeOf(song^),0);
            If (Lower(ExtOnly(fname)) <> 'a2p') then
              begin
                module_archived := TRUE;
-               songdata_crc_ord := Update32(songdata.pattern_order,
-                                            SizeOf(songdata.pattern_order),0);
+               songdata_crc_ord := Update32(song^.pattern_order,
+                                            SizeOf(song^.pattern_order),0);
              end;
          end
     end
@@ -6102,13 +6104,13 @@ _jmp1:
 
   If (load_flag <> BYTE_NULL) then
     begin
-      songdata.songname := FilterStr2(songdata.songname,_valid_characters,'_');
-      songdata.composer := FilterStr2(songdata.composer,_valid_characters,'_');
+      song^.songname := FilterStr2(song^.songname,_valid_characters,'_');
+      song^.composer := FilterStr2(song^.composer,_valid_characters,'_');
 
       For index := 1 to 255 do
-        songdata.instr_names[index] :=
-          Copy(songdata.instr_names[index],1,9)+
-          FilterStr2(Copy(cstr2str(songdata.instr_names[index]),10,32),_valid_characters,'_');
+        song^.instr_names[index] :=
+          Copy(song^.instr_names[index],1,9)+
+          FilterStr2(Copy(cstr2str(song^.instr_names[index]),10,32),_valid_characters,'_');
     end;
 
   If shift_pressed and

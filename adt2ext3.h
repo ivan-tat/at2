@@ -22,13 +22,8 @@
 #include "formats/songs.h"
 #if !ADT2PLAY
 #include "formats/patterns.h"
-
-void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname);
-
 #include "formats/instruments.h"
 #include "iloadins.h"
-
-void apply_instrument (uint8_t idx, temp_instrument_t *src);
 
 void test_instrument_alt (uint8_t chan, ExtKeyCode fkey,
                           bool loadMacros, bool bankSelector, bool loadArpVib,

@@ -27,7 +27,7 @@ static void copy_ins_data (tFIXED_SONGDATA *song, uint8_t idx, struct temp_instr
 }
 
 // idx: 0..254
-void apply_instrument (uint8_t idx, temp_instrument_t *src)
+void apply_instrument (tFIXED_SONGDATA *song, uint8_t idx, temp_instrument_t *src)
 {
   if (src->four_op)
   {
@@ -47,8 +47,8 @@ void apply_instrument (uint8_t idx, temp_instrument_t *src)
     }
   }
 
-  copy_ins_data (&songdata, idx, &src->ins1, src->use_macro); // also 4OP 1/2
+  copy_ins_data (song, idx, &src->ins1, src->use_macro); // also 4OP 1/2
 
   if (src->four_op)
-    copy_ins_data (&songdata, idx + 1, &src->ins2, src->use_macro); // 4OP 2/2
+    copy_ins_data (song, idx + 1, &src->ins2, src->use_macro); // 4OP 2/2
 }

@@ -42,13 +42,8 @@
 #include "formats/songs.c"
 #if !ADT2PLAY
 #include "formats/patterns.c"
-
-#include "iloadins/set_default_ins_name_if_needed.c" // HINT: static
-
 #include "formats/instruments.c"
 #include "iloadins.c"
-
-#include "iloadins/apply_instrument.c"
 
 // test_instrument_alt, test_instrument_alt2
 
