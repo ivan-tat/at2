@@ -15,23 +15,24 @@
 
 // BNK (bank)
 
-typedef struct
-{
+#define INSTRUMENT_NAME_MAX_BNK 9
+
+typedef struct {
+  bool available;
+  char name[INSTRUMENT_NAME_MAX_BNK];
+  tADTRACK2_INS ins;
+} instrument_bank_record_bnk_t;
+
+typedef struct {
   uint16_t capacity;
   uint16_t count;
-  struct bnk_bank_item_t
-  {
-    bool available;
-    char name[8+1];
-    tADTRACK2_INS ins;
-  } *items;
-} bnk_bank_t;
+  instrument_bank_record_bnk_t *list;
+} instrument_bank_bnk_t;
 
-bnk_bank_t *bnk_bank_new (uint16_t capacity, char **error);
-void bnk_bank_free (bnk_bank_t *bnk_bank);
-bnk_bank_t *load_bnk_bank (const String *fname, char **error);
-
-int8_t bnk_file_loader_alt (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
+instrument_bank_bnk_t *new_instrument_bank_bnk (uint16_t capacity, char **error);
+void free_instrument_bank_bnk (instrument_bank_bnk_t *self);
+int8_t load_instrument_bank_bnk (instrument_bank_bnk_t **dst, const String *fname, char **error);
+int8_t load_instrument_from_bank_bnk (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
 // FIB (FM-Kingtracker Instrument Bank)
 

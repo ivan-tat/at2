@@ -40,7 +40,7 @@ void test_instrument_alt2 (temp_instrument_t *dst, UNUSED uint8_t chan, ExtKeyCo
   keyboard_toggle_sleep ();
 #endif // GO32
 
-  if      (strcmp (ext, "bnk") == 0) loader_status = bnk_file_loader_alt (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
+  if      (strcmp (ext, "bnk") == 0) loader_status = load_instrument_from_bank_bnk (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
   else if (strcmp (ext, "fib") == 0) loader_status = fib_file_loader_alt (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
   else if (strcmp (ext, "ibk") == 0) loader_status = ibk_file_loader_alt (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
   else

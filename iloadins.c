@@ -10,80 +10,18 @@
 
 #define MAX_TIMBRES 4096
 
-// BNK (Bank)
-
-static const char GCC_ATTRIBUTE((nonstring)) bnk_id[6] = { "ADLIB-" };
-
-#pragma pack(push, 1)
-typedef struct
-{
-  uint16_t data_index;
-  bool usage_flag;
-  char ins_name[8+1];
-} tBNK_NAME_RECORD;
-
-typedef struct
-{
-  uint8_t ksl;
-  uint8_t freq_mult;
-  uint8_t feedback;
-  uint8_t attack;
-  uint8_t sust_level;
-  uint8_t sustain;
-  uint8_t decay;
-  uint8_t release;
-  uint8_t output;
-  uint8_t am;
-  uint8_t vib;
-  uint8_t ksr;
-  uint8_t fm;
-} tBNK_OPERATOR;
-
-typedef struct
-{
-  uint8_t mode;
-  uint8_t voice_num;
-  tBNK_OPERATOR modulator;
-  tBNK_OPERATOR carrier;
-  uint8_t wform_mod;
-  uint8_t wform_car;
-} tBNK_DATA_RECORD;
-
-typedef struct
-{
-  uint8_t fver_major;
-  uint8_t fver_minor;
-  char signature[6];
-  uint16_t entries_used;
-  uint16_t total_entries;
-  int32_t name_offset;
-  int32_t data_offset;
-  uint8_t filler[8];
-} tBNK_HEADER;
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-typedef struct
-{
-  uint16_t capacity;
-  uint16_t count;
-  tBNK_NAME_RECORD *names;
-  tBNK_DATA_RECORD *data;
-} bnk_t;
-#pragma pack(pop)
-
-#include "iloadins/import_bnk_instrument.c" // static
-
-#include "iloadins/bnk_new.c" // static
-#include "iloadins/bnk_free.c" // static
-#include "iloadins/load_bnk.c" // static
-
-#include "iloadins/bnk_bank_new.c"
-#include "iloadins/bnk_bank_free.c"
-#include "iloadins/import_bnk_bank_from_bnk.c" // static
-#include "iloadins/load_bnk_bank.c"
-
-#include "iloadins/bnk_file_loader_alt.c"
+#include "formats/bnk.h"
+#include "formats/bnk/get_ins_name_bnk.c" // static
+#include "formats/bnk/get_ins_fm_data_bnk.c" // static
+#include "formats/bnk/get_ins_data_bnk.c" // static
+#include "formats/bnk/new_ins_bank_bnk.c" // static
+#include "formats/bnk/free_ins_bank_bnk.c" // static
+#include "formats/bnk/load_ins_bank_bnk.c" // static
+#include "formats/bnk/new_instrument_bank_bnk.c"
+#include "formats/bnk/free_instrument_bank_bnk.c"
+#include "formats/bnk/get_instrument_bank_bnk.c" // static
+#include "formats/bnk/load_instrument_bank_bnk.c"
+#include "formats/bnk/load_instrument_from_bank_bnk.c"
 
 // FIB (FM-Kingtracker Instrument Bank)
 
