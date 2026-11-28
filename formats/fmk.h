@@ -27,10 +27,10 @@
 
 #define TITLE_MAX_FMK 28
 #define COMPOSER_MAX_FMK 28
-#define DESC_LINE_SIZE_FMK 20
-#define DESC_LINES_MAX_FMK 24
-#define INS_DOS_NAME_MAX_FMK 12
-#define INS_NAME_MAX_FMK 27
+#define DESCRIPTION_LINE_SIZE_FMK 20
+#define DESCRIPTION_LINES_MAX_FMK 24
+#define INSTRUMENT_DOS_NAME_MAX_FMK 12
+#define INSTRUMENT_NAME_MAX_FMK 27
 
 #define OCTAVES_MAX_FMK 8
 #define INSTRUMENTS_MAX_FMK 99
@@ -101,21 +101,25 @@ typedef struct {
   uint8_t Attack_Decay_carrier;
   uint8_t Sustain_Release_modulator;
   uint8_t Sustain_Release_carrier;
-  uint8_t WaveForm_modulator; // 0..7
-  uint8_t WaveForm_carrier;   // 0..7
-  uint8_t Feedback_FM;        // 0..15
+  uint8_t WaveForm_modulator; // bits 2..0
+  uint8_t WaveForm_carrier;   // --"--
+  uint8_t Feedback_FM;        // bits 3..0
 } ins_fm_data_fmk_t;
 
-typedef struct {
-  char dos_name[INS_DOS_NAME_MAX_FMK];  // DOS file name padded with spaces (not terminated by NUL)
-  char ins_name[INS_NAME_MAX_FMK];      // Instrument name padded with spaces (not terminated by NUL)
-  ins_fm_data_fmk_t fm_data;
-} ins_data_fmk_t;
+typedef char ins_dos_name_fmk_t[INSTRUMENT_DOS_NAME_MAX_FMK]; // DOS file name padded with spaces (not terminated by NUL)
 
-//get_ins_name()
-//get_ins_fm_data()
-//get_ins_data()
-//load_instruments()
+typedef char ins_name_fmk_t[INSTRUMENT_NAME_MAX_FMK]; // padded with spaces (not terminated by NUL)
+
+typedef struct {
+  ins_dos_name_fmk_t dos_name;
+  ins_name_fmk_t name;
+  ins_fm_data_fmk_t fm_data;
+} ins_fmk_t;
+
+//get_ins_name_fmk()
+//get_ins_fm_data_fmk()
+//get_ins_data_fmk()
+//load_instruments_fmk()
 
 // pattern event
 #define NOTE_OFF_FMK       0xFE

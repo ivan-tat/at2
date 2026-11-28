@@ -16,8 +16,8 @@ int8_t ibk_file_loader_alt (temp_instrument_t *dst, const String *_fname, uint16
   #pragma pack(push, 1)
   struct
   {
-    tFM_INST_DATA idata;
-    uint8_t dummy[5];
+    ins_fm_data_standard_t fm_data;
+    uint8_t unused[5];
   } data_rec;
   #pragma pack(pop)
   char name_rec[8+1];
@@ -48,7 +48,7 @@ int8_t ibk_file_loader_alt (temp_instrument_t *dst, const String *_fname, uint16
 
   // instrument data
   memset (&dst->ins1.fm, 0, sizeof (dst->ins1.fm));
-  import_sbi_instrument_alt (&dst->ins1.fm, &data_rec);
+  get_ins_data_standard (&dst->ins1.fm, &data_rec.fm_data);
 
   // instrument name
   {

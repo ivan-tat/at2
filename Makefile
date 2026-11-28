@@ -396,8 +396,10 @@ adt2ext2_ppu_deps=\
 
 adt2ext3_ppu_deps=\
  $(srcdir)/adt2ext3.pas\
- $(srcdir)/iloaders.inc\
- $(srcdir)/iloadins.inc\
+ $(srcdir)/formats/common.inc\
+ $(srcdir)/formats/songs.inc\
+ $(srcdir)/formats/patterns.inc\
+ $(srcdir)/formats/instruments.inc\
  adt2ext3.o
 
 adt2ext4_ppu_deps=\

@@ -14,11 +14,11 @@ static bool get_description_fmk (void **dst,
   size_t out_size = 0;
   int_least16_t first = -1, last = -1;
 
-  // pass 1/2: determine text data size (without NULL-terminators) and non-empty lines range
+  // pass 1/2: determine text data size (without NUL-terminators) and non-empty lines range
   for (uint8_t line = 0; line < input_lines; line++)
   {
-    const uint8_t *end_ptr = &src[DESC_LINE_SIZE_FMK * (line + 1)];
-    uint8_t len = DESC_LINE_SIZE_FMK;
+    const uint8_t *end_ptr = &src[DESCRIPTION_LINE_SIZE_FMK * (line + 1)];
+    uint8_t len = DESCRIPTION_LINE_SIZE_FMK;
 
     truncate_string_fmk (&end_ptr, &len);
     if (len != 0)
@@ -35,7 +35,7 @@ static bool get_description_fmk (void **dst,
     fast_str_t *lines;
     uint8_t *line_start;
 
-    // sizeof (song_desc_s) + NULL-terminators for found lines
+    // sizeof (song_desc_s) + NUL-terminators for found lines
     out_size += sizeof (size_t) + sizeof (fast_str_t) * lines_count + lines_count;
     if ((out = malloc (out_size)) == NULL) goto _err_malloc;
 
@@ -46,8 +46,8 @@ static bool get_description_fmk (void **dst,
     // pass 2/2: store lines
     for (uint8_t line = 0; line < lines_count; line++)
     {
-      const uint8_t *end_ptr = &src[DESC_LINE_SIZE_FMK * (first + line + 1)];
-      uint8_t len = DESC_LINE_SIZE_FMK;
+      const uint8_t *end_ptr = &src[DESCRIPTION_LINE_SIZE_FMK * (first + line + 1)];
+      uint8_t len = DESCRIPTION_LINE_SIZE_FMK;
 
       truncate_string_fmk (&end_ptr, &len);
       if (len != 0) memcpy (line_start, end_ptr - len, len);

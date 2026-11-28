@@ -18,22 +18,21 @@ static fin_bank_t *import_fin_bank_from_fib (const fib_t *fib, char **error)
 
   for (uint_least16_t i = 0; i < fib->capacity; i++)
   {
-    fin_bank->items[i].available = !Empty (&fib->instruments[i].idata, sizeof (fib->instruments[0].idata));
+    fin_bank->items[i].available = !Empty (&fib->instruments[i].fm_data, sizeof (fib->instruments[0].fm_data));
 
     // DOS file name
-    strncpy (fin_bank->items[i].dname, fib->instruments[i].dname, min (sizeof (fin_bank->items[0].dname) - 1, sizeof (fib->instruments[0].dname)));
-    fin_bank->items[i].dname[sizeof (fin_bank->items[0].dname) - 1] = '\0'; // terminate string
+    strncpy (fin_bank->items[i].dos_name, fib->instruments[i].dos_name, min (sizeof (fin_bank->items[0].dos_name) - 1, sizeof (fib->instruments[0].dos_name)));
+    fin_bank->items[i].dos_name[sizeof (fin_bank->items[0].dos_name) - 1] = '\0'; // terminate string
 
     // instrument name
-    strncpy (fin_bank->items[i].iname, fib->instruments[i].iname, min (sizeof (fin_bank->items[0].iname) - 1, sizeof (fib->instruments[0].iname)));
-    fin_bank->items[i].iname[sizeof (fin_bank->items[0].iname) - 1] = '\0'; // terminate string
+    strncpy (fin_bank->items[i].name, fib->instruments[i].name, min (sizeof (fin_bank->items[0].name) - 1, sizeof (fib->instruments[0].name)));
+    fin_bank->items[i].name[sizeof (fin_bank->items[0].name) - 1] = '\0'; // terminate string
 
     if (fin_bank->items[i].available)
     {
       // data
       memset (&fin_bank->items[i].ins, 0, sizeof (fin_bank->items[0].ins));
-      import_standard_instrument_alt (&fin_bank->items[i].ins, &fib->instruments[i].idata);
-      fin_bank->items[i].ins.perc_voice = (fib->instruments[i].perc_voice >= 6) && (fib->instruments[i].perc_voice <= 10) ? fib->instruments[i].perc_voice - 6 + 1 : 0;
+      get_ins_data_fmk (&fin_bank->items[i].ins, &fib->instruments[i].fm_data);
 
       fin_bank->count++;
     }

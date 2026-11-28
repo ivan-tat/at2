@@ -20,8 +20,8 @@ static bool load_description_fmk (void **dst,
   {
     size_t size;
 
-    if (num_lines > DESC_LINES_MAX_FMK) goto _err_format;
-    size = DESC_LINE_SIZE_FMK * num_lines;
+    if (num_lines > DESCRIPTION_LINES_MAX_FMK) goto _err_format;
+    size = DESCRIPTION_LINE_SIZE_FMK * num_lines;
     if ((buffer = malloc (size)) == NULL) goto _err_malloc;
     if (fread (buffer, size, 1, f) == 0) goto _err_fread;
     if (get_description_fmk (dst,

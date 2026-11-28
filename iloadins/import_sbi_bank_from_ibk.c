@@ -1,7 +1,7 @@
 // This file is part of Adlib Tracker II (AT2).
 //
 // SPDX-FileType: SOURCE
-// SPDX-FileCopyrightText: 2014-2025 The Adlib Tracker 2 Authors
+// SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Returns NULL on error and error description in `error'.
@@ -28,7 +28,7 @@ static sbi_bank_t *import_sbi_bank_from_ibk (const ibk_t *ibk, char **error)
     {
       // instrument data
       memset (&sbi_bank->items[i].ins, 0, sizeof (sbi_bank->items[0].ins));
-      import_sbi_instrument_alt (&sbi_bank->items[i].ins, &ibk->instruments[i].idata);
+      get_ins_data_standard (&sbi_bank->items[i].ins, &ibk->instruments[i].fm_data);
       sbi_bank->items[i].ins.perc_voice = (ibk->instruments[i].perc_voice >= 6) && (ibk->instruments[i].perc_voice <= 10) ? ibk->instruments[i].perc_voice - 6 + 1 : 0;
 
       sbi_bank->count++;

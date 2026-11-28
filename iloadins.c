@@ -6,105 +6,6 @@
 
 // This file is included in `adt2ext3.c'
 
-///--- used in many loaders ---///
-
-#include "iloadins/import_standard_instrument_alt.c"
-#include "iloadins/import_fin_instrument_alt.c"
-#include "iloadins/import_hsc_instrument_alt.c"
-#include "iloadins/import_sat_instrument_alt.c"
-#if !ADT2PLAY
-#include "iloadins/set_default_ins_name_if_needed.c" // HINT: static
-#include "iloadins/apply_instrument.c"
-
-// A2I
-
-#include "formats/a2i.h"
-#include "formats/a2i/check_crc16_a2i.c" // static
-#include "formats/a2i/unpack_a2i.c" // static
-#include "formats/a2i/get_ins_a2i_v1.c" // static
-#include "formats/a2i/get_ins_a2i_v5.c" // static
-#include "formats/a2i/get_ins_a2i_v9.c" // static
-#include "formats/a2i/load_block_0_a2i_v1.c" // static
-#include "formats/a2i/load_block_0_a2i_v5.c" // static
-#include "formats/a2i/load_block_0_a2i_v9.c" // static
-#include "formats/a2i/load_block_0_a2i_v10.c" // static
-#include "formats/a2i/load_instrument_a2i.c"
-
-// A2F
-
-#include "formats/a2f.h"
-#include "formats/a2f/unpack_a2f.c" // static
-#include "formats/a2f/get_ins_macro_a2f_v1.c" // static
-#include "formats/a2f/get_ins_a2f_v1.c" // static
-#include "formats/a2f/load_block_0_a2f_v1.c" // static
-#include "formats/a2f/load_block_0_a2f_v2.c" // static
-#include "formats/a2f/load_instrument_a2f.c"
-
-// CIF
-
-#include "formats/cif.h"
-#include "formats/cif/get_ins_cif.c" // static
-#include "formats/cif/load_instrument_cif.c"
-
-// FIN
-
-#pragma pack(push, 1)
-typedef struct
-{
-  char dname[FIN_DOS_NAME_LEN]; // DOS file name padded with spaces (not terminated by NUL)
-  char iname[FIN_INS_NAME_LEN]; // instrument name padded with NUL (may not be terminated by NUL)
-  tFM_INST_DATA idata;
-  uint8_t perc_voice;
-} tFIN_DATA;
-#pragma pack(pop)
-
-#include "iloadins/fin_file_loader_alt.c"
-
-// INS
-
-#pragma pack(push, 1)
-typedef struct
-{
-  tFM_INST_DATA idata;
-  uint8_t slide;
-  uint8_t _SAdT[19];
-} tINS_DATA;
-#pragma pack(pop)
-
-#include "iloadins/ins_file_loader_alt.c"
-
-// SBI (Sound Blaster Instrument)
-
-#pragma pack(push, 1)
-typedef struct
-{
-  char ident[4];
-  char iname[32];
-  tFM_INST_DATA idata;
-  uint8_t dummy[5];
-} tSBI_DATA;
-#pragma pack(pop)
-
-#include "iloadins/import_sbi_instrument_alt.c" // static
-#include "iloadins/sbi_file_loader_alt.c"
-
-// SGI
-
-#pragma pack(push, 1)
-typedef struct
-{
-  struct
-  {
-    uint8_t attack, decay, sustain, release,
-            waveform, mfmult, ksl, volume, ksr, tremolo, vibrato, eg_type;
-  } m, c;
-  uint8_t feedback, fm;
-} tSGI_DATA;
-#pragma pack(pop)
-
-#include "iloadins/import_sgi_instrument.c" // static
-#include "iloadins/sgi_file_loader_alt.c"
-
 ///--- Instrument banks ---///
 
 #define MAX_TIMBRES 4096
@@ -184,7 +85,7 @@ typedef struct
 
 #include "iloadins/bnk_file_loader_alt.c"
 
-// FIB (FIN Bank)
+// FIB (FM-Kingtracker Instrument Bank)
 
 static const char GCC_ATTRIBUTE((nonstring)) fib_id[4] = { "FIB\xF4" };
 
@@ -199,7 +100,7 @@ typedef struct
 {
   uint16_t capacity;
   uint16_t count;
-  tFIN_DATA *instruments;
+  ins_fmk_t *instruments;
 } fib_t;
 #pragma pack(pop)
 
@@ -223,9 +124,9 @@ typedef struct
 {
   struct
   {
-    tFM_INST_DATA idata;
+    ins_fm_data_standard_t fm_data;
     uint8_t perc_voice;
-    uint8_t dummy[4];
+    uint8_t unused[4];
   } instruments[SBI_BANK_CAPACITY];
   char names[SBI_BANK_CAPACITY][8+1];
 } ibk_t;
@@ -241,4 +142,3 @@ typedef struct
 #include "iloadins/load_sbi_bank.c"
 
 #include "iloadins/ibk_file_loader_alt.c"
-#endif // !ADT2PLAY

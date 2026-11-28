@@ -15,13 +15,13 @@ static bool load_instruments_fmk (tFIXED_SONGDATA *song,
   for (unsigned i = 0; i < count; i++)
     if (offsets[i] != 0)
     {
-      ins_data_fmk_t data;
+      ins_fmk_t ins;
 
       if (fseek (f, offsets[i], SEEK_SET) != 0) goto _err_fread;
-      if (fread (&data, sizeof (data), 1, f) == 0) goto _err_fread;
+      if (fread (&ins, sizeof (ins), 1, f) == 0) goto _err_fread;
 
-      get_ins_name_fmk (&song->instr_names[i], &data);
-      get_ins_data_fmk (&song->instr_data[i], &data.fm_data);
+      get_ins_name_fmk (&song->instr_names[i], &ins.name, &ins.dos_name);
+      get_ins_data_fmk (&song->instr_data[i], &ins.fm_data);
     }
 
   result = false;

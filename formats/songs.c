@@ -13,7 +13,50 @@
 #include "formats/_save_pattern_marks.c" // static
 #include "formats/_restore_pattern_marks.c" // static
 #endif // !ADT2PLAY
+#include "formats/apply_song_flags.c" // static
 
+#include "formats/a2m.h"
+#include "formats/a2m/check_crc32_a2m.c" // static
+#include "formats/a2m/is_packed_a2m.c" // static
+#include "formats/a2m/unpack_a2m.c" // static
+#include "formats/a2m/get_song_name_a2m_v1.c" // static
+#include "formats/a2m/get_composer_a2m_v1.c" // static
+#include "formats/a2m/get_ins_names_a2m_v1.c" // static
+#include "formats/a2m/get_ins_names_a2m_v9.c" // static
+#include "formats/a2m/get_ins_fm_data_a2m_v1.c" // static
+#include "formats/a2m/get_ins_data_a2m_v1.c" // static
+#include "formats/a2m/get_ins_data_a2m_v5.c" // static
+#include "formats/a2m/get_ins_data_a2m_v9.c" // static
+#include "formats/a2m/get_ins_macro_a2m_v9.c" // static
+#include "formats/a2m/get_arp_macro_a2m_v9.c" // static
+#include "formats/a2m/get_vib_macro_a2m_v9.c" // static
+#include "formats/a2m/get_macro_a2m_v9.c" // static
+#include "formats/a2m/get_flags_a2m_v5.c" // static
+#include "formats/a2m/get_flags_a2m_v9.c" // static
+#include "formats/a2m/get_chan_4op_flags_a2m_v10.c" // static
+#include "formats/a2m/get_chan_flags_a2m_v10.c" // static
+#include "formats/a2m/get_chan_flags_a2m_v13.c" // static
+#include "formats/a2m/get_dis_fmreg_col_a2m_v11.c" // static
+#include "formats/a2m/get_ins_4op_data_a2m_v12.c" // static
+#include "formats/a2m/get_pat_names_a2m_v11.c" // static
+#include "formats/a2m/get_pat_order_a2m_v1.c" // static
+#include "formats/a2m/get_pat_event_a2m_v1.c" // static
+#include "formats/a2m/get_pat_event_a2m_v5.c" // static
+#include "formats/a2m/get_pat_event_a2m_v9.c" // static
+#include "formats/a2m/get_pat_data_a2m_v1.c" // static
+#include "formats/a2m/get_pat_data_a2m_v5.c" // static
+#include "formats/a2m/get_pat_data_a2m_v9.c" // static
+#include "formats/a2m/load_block_0_a2m_v1.c" // static
+#include "formats/a2m/load_block_0_a2m_v5.c" // static
+#include "formats/a2m/load_block_0_a2m_v9.c" // static
+#include "formats/a2m/load_block_0_a2m_v10.c" // static
+#include "formats/a2m/load_block_0_a2m_v11.c" // static
+#include "formats/a2m/load_block_0_a2m_v12.c" // static
+#include "formats/a2m/load_block_0_a2m_v14.c" // static
+#include "formats/a2m/replace_old_adsr_a2m_v1.c" // static, used in `load_patterns_a2m_v1()'
+#include "formats/a2m/load_patterns_a2m_v1.c" // static
+#include "formats/a2m/load_patterns_a2m_v5.c" // static
+#include "formats/a2m/load_patterns_a2m_v9.c" // static
 #include "formats/a2m/load_song_a2m.c"
 
 #include "formats/a2t.h"
@@ -27,16 +70,6 @@
 #include "formats/a2t/load_block_0_a2t_v14.c" // static
 #include "formats/a2t/load_pat_order_a2t_v1.c" // static
 #include "formats/a2t/load_song_a2t.c"
-
-#if !ADT2PLAY
-#include "formats/a2p.h"
-#include "formats/a2p/unpack_a2p.c" // static
-#include "formats/a2p/load_pattern_a2p_v1.c" // static
-#include "formats/a2p/load_pattern_a2p_v5.c" // static
-#include "formats/a2p/load_pattern_a2p_v9.c" // static
-#include "formats/a2p/load_pattern_a2p_v10.c" // static
-#include "formats/a2p/load_pattern_a2p.c"
-#endif // !ADT2PLAY
 
 static uint8_t dec2hex (uint8_t dec)
 {
@@ -55,6 +88,10 @@ static uint8_t dec2hex (uint8_t dec)
 #include "formats/amd/load_patterns_amd_v17.c" // static
 #include "formats/amd/load_song_amd.c"
 
+#include "formats/cff.h"
+#include "formats/cff/get_ins_fm_data_cff.c" // static
+#include "formats/cff/get_ins_data_cff.c" // static
+#include "formats/cff/get_ins_name_cff.c" // static
 #include "formats/cff/unpack_cff.c" // static
 #include "formats/cff/get_title_cff.c" // static
 #include "formats/cff/get_composer_cff.c" // static

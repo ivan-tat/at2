@@ -5814,7 +5814,7 @@ _jmp1:
   end
   else If (Lower(ExtOnly(fname)) = 'fin') then
   begin
-    if (fin_file_loader_alt (temp_instrument, instdata_source, error) <> 0) then
+    if (load_instrument_fin (temp_instrument, instdata_source, progress, error) <> 0) then
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' FIN Loader '), 1)
     else
     begin
@@ -5838,7 +5838,7 @@ _jmp1:
   end
   else If (Lower(ExtOnly(fname)) = 'ins') then
   begin
-    if (ins_file_loader_alt (temp_instrument, instdata_source, error) <> 0) then
+    if (load_instrument_ins (temp_instrument, instdata_source, progress, error) <> 0) then
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' INS Loader '), 1)
     else
     begin
@@ -5848,7 +5848,7 @@ _jmp1:
   end
   else If (Lower(ExtOnly(fname)) = 'sbi') then
   begin
-    if (sbi_file_loader_alt (temp_instrument, instdata_source, error) <> 0) then
+    if (load_instrument_sbi (temp_instrument, instdata_source, progress, error) <> 0) then
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' SBI Loader '), 1)
     else
     begin
@@ -5858,7 +5858,7 @@ _jmp1:
   end
   else If (Lower(ExtOnly(fname)) = 'sgi') then
   begin
-    if (sgi_file_loader_alt (temp_instrument, instdata_source, error) <> 0) then
+    if (load_instrument_sgi (temp_instrument, instdata_source, progress, error) <> 0) then
       Dialog (iCASE (StrPas (error) + '$Loading stopped$'), iCASE ('~O~Kay$'), iCASE (' SGI Loader '), 1)
     else
     begin

@@ -26,7 +26,7 @@ static fib_t *load_fib (const String *_fname, char **error)
   if (memcmp (header.ident, fib_id, sizeof (header.ident)) != 0) goto _err_format;
   if (header.nmins == 0) goto _err_empty;
 
-  if (fseek (f, sizeof (header) + sizeof (tFIN_DATA) * header.nmins, SEEK_SET) != 0) goto _err_fread;
+  if (fseek (f, sizeof (header) + sizeof (ins_fmk_t) * header.nmins, SEEK_SET) != 0) goto _err_fread;
   if (fread (&ident, sizeof (ident), 1, f) == 0) goto _err_fread;
   if (memcmp (ident, fib_id, sizeof (ident)) != 0) goto _err_format;
   if (fseek (f, sizeof (header), SEEK_SET) != 0) goto _err_fread;
@@ -34,7 +34,7 @@ static fib_t *load_fib (const String *_fname, char **error)
   capacity = header.nmins <= MAX_TIMBRES ? header.nmins : MAX_TIMBRES;
   if ((fib = fib_new (capacity, error)) == NULL) goto _exit;
 
-  ins_size = sizeof (tFIN_DATA) * capacity;
+  ins_size = sizeof (ins_fmk_t) * capacity;
   if (fread (fib->instruments, ins_size, 1, f) == 0) goto _err_fread;
 
   // we do not update `fib->count' because it's expensive

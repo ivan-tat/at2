@@ -357,8 +357,8 @@ a2scrio_ppu_deps=\
 
 adt2ext3_ppu_deps=\
  $(srcdir)/adt2ext3.pas\
- $(srcdir)/iloaders.inc\
- $(srcdir)/iloadins.inc\
+ $(srcdir)/formats/common.inc\
+ $(srcdir)/formats/songs.inc\
  adt2ext3.o
 
 adt2pack_ppu_deps=\

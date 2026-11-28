@@ -153,10 +153,10 @@ int8_t fib_file_loader (temp_instrument_t *dst, const String *fname, char **erro
     memcpy (&dst->ins1.fm, &item->ins, sizeof (dst->ins1.fm));
 
     // instrument name
-    if (item->iname[0] != '\0')
-      StrToString (dst->ins1.name, item->iname, sizeof (dst->ins1.name) - 1);
-    else if (item->dname[0] != '\0')
-      StrToString (dst->ins1.name, item->dname, sizeof (dst->ins1.name) - 1);
+    if (item->name[0] != '\0')
+      StrToString (dst->ins1.name, item->name, sizeof (dst->ins1.name) - 1);
+    else if (item->dos_name[0] != '\0')
+      StrToString (dst->ins1.name, item->dos_name, sizeof (dst->ins1.name) - 1);
     else
       SetLength (dst->ins1.name, 0);
     set_default_ins_name_if_needed (dst, fname);

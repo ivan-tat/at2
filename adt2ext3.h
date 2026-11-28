@@ -7,7 +7,7 @@
 #pragma once
 
 #ifndef ADT2EXT3_H
-#define ADT2EXT3_H
+#define ADT2EXT3_H 1
 
 #include "defines.h"
 #include <stdbool.h>
@@ -18,10 +18,18 @@
 // HINT: (FPC) PACKRECORDS 1: Alignment of record elements (1)
 #pragma pack(push, 1)
 
-#include "iloadins.h"
-#include "iloaders.h"
-
+#include "formats/common.h"
+#include "formats/songs.h"
 #if !ADT2PLAY
+#include "formats/patterns.h"
+
+void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname);
+
+#include "formats/instruments.h"
+#include "iloadins.h"
+
+void apply_instrument (uint8_t idx, temp_instrument_t *src);
+
 void test_instrument_alt (uint8_t chan, ExtKeyCode fkey,
                           bool loadMacros, bool bankSelector, bool loadArpVib,
                           uint8_t test_ins1, uint8_t test_ins2);

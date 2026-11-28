@@ -9,45 +9,7 @@
 #pragma once
 
 #ifndef ILOADINS_H
-#define ILOADINS_H
-
-///--- used in many loaders ---///
-
-void import_standard_instrument_alt (tADTRACK2_INS *ins, const void *data);
-void import_fin_instrument_alt (tADTRACK2_INS *ins, const void *data);
-void import_hsc_instrument_alt (tADTRACK2_INS *ins, const void *data);
-void import_sat_instrument_alt (tADTRACK2_INS *ins, const void *data);
-#if !ADT2PLAY
-void set_default_ins_name_if_needed (temp_instrument_t *dst, const String *fname);
-void apply_instrument (uint8_t idx, temp_instrument_t *src);
-
-// A2I
-
-int8_t load_instrument_a2i (temp_instrument_t *dst, const String *fname, bool swap_ins, progress_callback_t *progress, char **error);
-
-// A2F
-
-int8_t load_instrument_a2f (temp_instrument_t *dst, const String *fname, bool swap_ins, progress_callback_t *progress, char **error);
-
-// CIF
-
-int8_t load_instrument_cif (temp_instrument_t *dst, const String *fname, progress_callback_t *progress, char **error);
-
-// FIN
-
-int8_t fin_file_loader_alt (temp_instrument_t *dst, const String *fname, char **error);
-
-// INS
-
-int8_t ins_file_loader_alt (temp_instrument_t *dst, const String *fname, char **error);
-
-// SBI (Sound Blaster Instrument)
-
-int8_t sbi_file_loader_alt (temp_instrument_t *dst, const String *fname, char **error);
-
-// SGI
-
-int8_t sgi_file_loader_alt (temp_instrument_t *dst, const String *fname, char **error);
+#define ILOADINS_H 1
 
 ///--- Instrument banks ---///
 
@@ -71,10 +33,10 @@ bnk_bank_t *load_bnk_bank (const String *fname, char **error);
 
 int8_t bnk_file_loader_alt (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
-// FIB (FIN Bank)
+// FIB (FM-Kingtracker Instrument Bank)
 
-#define FIN_DOS_NAME_LEN 12 // w/o terminating NUL
-#define FIN_INS_NAME_LEN 26 // w/o terminating NUL
+#define INSTRUMENT_DOS_NAME_MAX_FMK 12 // w/o terminating NUL
+#define INSTRUMENT_NAME_MAX_FMK 27 // w/o terminating NUL
 
 typedef struct
 {
@@ -83,8 +45,8 @@ typedef struct
   struct fin_bank_item_t
   {
     bool available;
-    char dname[FIN_DOS_NAME_LEN+1];
-    char iname[FIN_INS_NAME_LEN+1];
+    char dos_name[INSTRUMENT_DOS_NAME_MAX_FMK+1];
+    char name[INSTRUMENT_NAME_MAX_FMK+1];
     tADTRACK2_INS ins;
   } *items;
 } fin_bank_t;
@@ -115,6 +77,5 @@ void sbi_bank_free (sbi_bank_t *sbi_bank);
 sbi_bank_t *load_sbi_bank (const String *fname, char **error);
 
 int8_t ibk_file_loader_alt (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
-#endif // !ADT2PLAY
 
 #endif // !DEFINED(ILOADINS_H)

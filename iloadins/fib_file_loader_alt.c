@@ -12,7 +12,7 @@ int8_t fib_file_loader_alt (temp_instrument_t *dst, const String *_fname, uint16
   int8_t result = -1; // return value
   FILE *f = NULL;
   tFIB_HEADER header;
-  tFIN_DATA data;
+  ins_fmk_t data;
   char ident[4];
   char fname[255+1];
 
@@ -24,42 +24,22 @@ int8_t fib_file_loader_alt (temp_instrument_t *dst, const String *_fname, uint16
   if (fread (&header, sizeof (header), 1, f) == 0) goto _err_fread;
   if (memcmp (header.ident, fib_id, sizeof (header.ident)) != 0) goto _err_format;
 
-  if (fseek (f, sizeof (header) + sizeof (tFIN_DATA) * header.nmins, SEEK_SET) != 0) goto _err_fread;
+  if (fseek (f, sizeof (header) + sizeof (ins_fmk_t) * header.nmins, SEEK_SET) != 0) goto _err_fread;
   if (fread (&ident, sizeof (ident), 1, f) == 0) goto _err_fread;
   if (memcmp (ident, fib_id, sizeof (ident)) != 0) goto _err_format;
 
-  if (fseek (f, sizeof (header) + sizeof (tFIN_DATA) * (idx - 1), SEEK_SET) != 0) goto _err_fread;
+  if (fseek (f, sizeof (header) + sizeof (ins_fmk_t) * (idx - 1), SEEK_SET) != 0) goto _err_fread;
   if (fread (&data, sizeof (data), 1, f) == 0) goto _err_fread;
 
   dst->four_op = false;
   dst->use_macro = false;
 
   // instrument data
-  import_standard_instrument_alt (&dst->ins1.fm, &data.idata);
-  dst->ins1.fm.perc_voice = (data.perc_voice >= 6) && (data.perc_voice <= 10) ? data.perc_voice - 6 + 1 : 0;
+  get_ins_data_fmk (&dst->ins1.fm, &data.fm_data);
 
   // instrument name
-  {
-    union
-    {
-      char dname[sizeof (data.dname)+1]; // DOS file name (small)
-      char iname[sizeof (data.iname)+1]; // instrument name (large)
-    } s;
-
-    strncpy (s.iname, data.iname, sizeof (data.iname));
-    if (s.iname[0] != '\0')
-    {
-      // use instrument name
-      s.iname[sizeof (s.iname) - 1] = '\0'; // terminate string
-    }
-    else
-    {
-      // use DOS file name
-      strncpy (s.dname, data.dname, sizeof (data.dname));
-      s.dname[sizeof (s.dname) - 1] = '\0'; // terminate string
-    }
-    StrToString (dst->ins1.name, (char *)&s, sizeof (dst->ins1.name) - 1);
-  }
+  SetLength (dst->ins1.name, 0);
+  get_ins_name_fmk (&dst->ins1.name, &data.name, &data.dos_name);
   set_default_ins_name_if_needed (dst, _fname);
 
   result = 0;

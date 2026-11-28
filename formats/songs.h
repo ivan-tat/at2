@@ -8,8 +8,8 @@
 
 #pragma once
 
-#ifndef ILOADERS_H
-#define ILOADERS_H
+#ifndef FORMATS_SONGS_H
+#define FORMATS_SONGS_H 1
 
 /*
   Song description (use `free()' to free):
@@ -22,9 +22,6 @@
 
 int8_t load_song_a2m (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 int8_t load_song_a2t (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
-#if !ADT2PLAY
-int8_t load_pattern_a2p (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
-#endif // !ADT2PLAY
 int8_t load_song_amd (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 int8_t load_song_cff (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 int8_t load_song_dfm (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
@@ -35,4 +32,4 @@ int8_t load_song_rad (const String *_fname, void **desc, progress_callback_t *pr
 int8_t load_song_s3m (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 int8_t load_song_sat (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 
-#endif // !DEFINED(ILOADERS_H)
+#endif // !DEFINED(FORMATS_SONGS_H)

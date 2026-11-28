@@ -6,7 +6,7 @@
 
 /*****************************************************************************
 
-  HSC AdLib Composer / HSC-Tracker song file loader
+  HSC AdLib Composer / HSC-Tracker song file format
   Supported file format versions: all
   Filename extension: .hsc
   Warning: no file signature available - use file extension instead.
@@ -40,9 +40,9 @@ typedef struct {
   uint8_t Attack_Decay_modulator;
   uint8_t Sustain_Release_carrier;
   uint8_t Sustain_Release_modulator;
-  uint8_t Feedback_FM;        // bits 3..0: 0..15
-  uint8_t WaveForm_carrier;   // bits 1..0: 0..3
-  uint8_t WaveForm_modulator; // bits 1..0: 0..3
+  uint8_t Feedback_FM;        // bits 3..0
+  uint8_t WaveForm_carrier;   // bits 1..0
+  uint8_t WaveForm_modulator; // bits 1..0
 } ins_fm_data_hsc_t;
 
 //get_ins_fm_data_hsc()

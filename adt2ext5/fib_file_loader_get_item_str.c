@@ -1,7 +1,7 @@
 // This file is part of Adlib Tracker II (AT2).
 //
 // SPDX-FileType: SOURCE
-// SPDX-FileCopyrightText: 2014-2025 The Adlib Tracker 2 Authors
+// SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // index: 0..fin_bank->capacity-1
@@ -11,7 +11,7 @@ static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
 /*
   char dname[8+1];
 */
-  char iname[FIN_INS_NAME_LEN+1];
+  char iname[INSTRUMENT_NAME_MAX_FMK+1];
   char type[5+1];
   const struct fin_bank_item_t *item = &fin_bank->items[index];
 
@@ -28,7 +28,7 @@ static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
 */
 
   // instrument name
-  t = CutStr (StrToString ((String *)&s, item->iname, sizeof (item->iname) - 1));
+  t = CutStr (StrToString ((String *)&s, item->name, sizeof (item->name) - 1));
   s = ExpStrR ((String *)&t, sizeof (iname) - 1, ' ');
   StringToStr (iname, (String *)&s, sizeof (iname) - 1);
 
