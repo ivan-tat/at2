@@ -10,10 +10,10 @@
 //
 // On success:
 //   * Returns a pointer to allocated structure.
-//   * `error' is untouched.
+//   * `*error' is untouched.
 // On error:
 //   * Returns NULL.
-//   * `error' (if set) is set to error description.
+//   * `*error' (if `error' is set) is set to error description.
 instrument_bank_bnk_t *new_instrument_bank_bnk (uint16_t capacity, char **error)
 {
   bool result = true; // `false' on success, `true' on error

@@ -10,20 +10,20 @@
 // On success:
 //   * Returns 0.
 //   * `*dst' holds the data.
-//   * `error' is untouched.
+//   * `*error' is untouched.
 // On error:
 //   * Returns:
 //     -1: open/read error.
 //     -2: unknown file format.
 //     -3: unsupported file format version.
 //     -4: format is supported.
-//   * `dst' is untouched.
-//   * `error' (if set) is set to error description.
+//   * `*dst' is untouched.
+//   * `*error' (if `error' is set) is set to error description.
 static int8_t load_ins_bank_bnk (ins_bank_bnk_t **dst, const String *_fname, char **error)
 {
-  bool result = -1;
+  int8_t result = -1;
   char *result_error = NULL;
-  ins_bank_bnk_t *ins_bank = NULL;
+  ins_bank_bnk_t *self = NULL;
   FILE *f = NULL;
   size_t names_size;
   header_bnk_t header;
@@ -57,33 +57,29 @@ static int8_t load_ins_bank_bnk (ins_bank_bnk_t **dst, const String *_fname, cha
   result = -4;
 
   capacity = header.total_entries <= MAX_TIMBRES ? header.total_entries : MAX_TIMBRES;
-  if ((ins_bank = new_ins_bank_bnk (capacity, error)) == NULL) goto _exit;
+  if ((self = new_ins_bank_bnk (capacity, error)) == NULL) goto _exit;
 
   if (fseek (f, header.name_offset, SEEK_SET) != 0) goto _err_fread;
-  names_size = sizeof (ins_name_bnk_t) * capacity;
-  if (fread (ins_bank->names, names_size, 1, f) == 0) goto _err_fread;
+  names_size = sizeof (self->names[0]) * capacity;
+  if (fread (self->names, names_size, 1, f) == 0) goto _err_fread;
 
-  ins_bank->count = 0;
+  self->count = 0;
   for (uint_least16_t i = 0; i < capacity; i++)
   {
-    if (fseek (f, header.data_offset + sizeof (ins_data_bnk_t) * ins_bank->names[i].data_index, SEEK_SET) != 0) goto _err_fread;
-    if (fread (&ins_bank->data[i], sizeof (ins_data_bnk_t), 1, f) == 0) goto _err_fread;
+    if (fseek (f, header.data_offset + sizeof (self->data[0]) * self->names[i].data_index, SEEK_SET) != 0) goto _err_fread;
+    if (fread (&self->data[i], sizeof (self->data[0]), 1, f) == 0) goto _err_fread;
 
-    if (ins_bank->names[i].usage_flag) ins_bank->count++;
+    if (self->names[i].usage_flag) self->count++;
   }
 
   result = 0;
 
 _exit:
   if (f != NULL) fclose (f);
-  if (!result) *dst = ins_bank;
+  if (!result) *dst = self;
   else
   {
-    if (ins_bank != NULL)
-    {
-      free_ins_bank_bnk (ins_bank);
-      ins_bank = NULL;
-    }
+    if (self != NULL) free_ins_bank_bnk (self);
     if (error != NULL) *error = result_error;
   }
 

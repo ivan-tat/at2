@@ -23,35 +23,15 @@
 #include "formats/bnk/load_instrument_bank_bnk.c"
 #include "formats/bnk/load_instrument_from_bank_bnk.c"
 
-// FIB (FM-Kingtracker Instrument Bank)
-
-static const char GCC_ATTRIBUTE((nonstring)) fib_id[4] = { "FIB\xF4" };
-
-#pragma pack(push, 1)
-typedef struct
-{
-  char ident[4];
-  uint16_t nmins;
-} tFIB_HEADER;
-
-typedef struct
-{
-  uint16_t capacity;
-  uint16_t count;
-  ins_fmk_t *instruments;
-} fib_t;
-#pragma pack(pop)
-
-#include "iloadins/fib_new.c" // static
-#include "iloadins/fib_free.c" // static
-#include "iloadins/load_fib.c" // static
-
-#include "iloadins/fin_bank_new.c"
-#include "iloadins/fin_bank_free.c"
-#include "iloadins/import_fin_bank_from_fib.c" // static
-#include "iloadins/load_fin_bank.c"
-
-#include "iloadins/fib_file_loader_alt.c"
+#include "formats/fib.h"
+#include "formats/fib/new_ins_bank_fib.c" // static
+#include "formats/fib/free_ins_bank_fib.c" // static
+#include "formats/fib/load_ins_bank_fib.c" // static
+#include "formats/fib/new_instrument_bank_fib.c"
+#include "formats/fib/free_instrument_bank_fib.c"
+#include "formats/fib/get_instrument_bank_fib.c" // static
+#include "formats/fib/load_instrument_bank_fib.c"
+#include "formats/fib/load_instrument_from_bank_fib.c"
 
 // IBK (Sound Blaster Instrument Bank)
 

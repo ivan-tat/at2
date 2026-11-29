@@ -9,11 +9,11 @@
 //
 // On success:
 //   * Returns a pointer to allocated structure.
-//   * `error' is untouched.
+//   * `*error' is untouched.
 // On error:
 //   * Returns NULL.
-//   * `error' (if set) is set to error description.
-static instrument_bank_bnk_t *get_instrument_bank_bnk (ins_bank_bnk_t *src, char **error)
+//   * `*error' (if `error' is set) is set to error description.
+static instrument_bank_bnk_t *get_instrument_bank_bnk (const ins_bank_bnk_t *src, char **error)
 {
   bool result = true; // `false' on success, `true' on error
   instrument_bank_bnk_t *dst = NULL;

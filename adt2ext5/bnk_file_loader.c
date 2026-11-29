@@ -10,7 +10,7 @@
 // On success:
 //   * Returns 0.
 //   * `dst' points to a loaded instrument.
-//   * `error' is untouched.
+//   * `*error' is untouched.
 // On error:
 //   * Returns:
 //     1: canceled by user.
@@ -18,8 +18,8 @@
 //     -2: unknown file format.
 //     -3: unsupported file format version.
 //     -4: format is supported.
-//   * `dst' is untouched.
-//   * `error' (if set) is set to error description.
+//   * `*dst' is untouched.
+//   * `*error' (if `error' is set) is set to error description.
 int8_t bnk_file_loader (temp_instrument_t *dst, const String *fname, char **error)
 {
   int8_t result = -1;

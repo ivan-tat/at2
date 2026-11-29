@@ -24,7 +24,7 @@ static int bnk_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
 
   if (item->ins.perc_voice == 0)
     strcpy (type, "MELODiC");
-  else if (item->ins.perc_voice <= 6)
+  else if (item->ins.perc_voice <= 5)
     snprintf (type, sizeof (type), "PERCUSSiON (%s)", _perc_voice[item->ins.perc_voice - 1]);
   else
     strcpy (type, "?");

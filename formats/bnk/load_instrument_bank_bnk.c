@@ -10,7 +10,7 @@
 // On success:
 //   * Returns 0.
 //   * `*dst' points to an allocated structure.
-//   * `error' is untouched.
+//   * `*error' is untouched.
 // On error:
 //   * Returns:
 //     -1: open/read error.
@@ -18,7 +18,7 @@
 //     -3: unsupported file format version.
 //     -4: format is supported.
 //   * `*dst' is untouched.
-//   * `error' (if set) is set to error description.
+//   * `*error' (if `error' is set) is set to error description.
 int8_t load_instrument_bank_bnk (instrument_bank_bnk_t **dst, const String *fname, char **error)
 {
   int8_t result = -1;
@@ -38,17 +38,13 @@ int8_t load_instrument_bank_bnk (instrument_bank_bnk_t **dst, const String *fnam
   if (out->count == 0) goto _err_empty;
 
   *dst = out;
-  result = false;
+  result = 0;
 
 _exit:
   if (in != NULL) free_ins_bank_bnk (in);
   if (result)
   {
-    if (out != NULL)
-    {
-      free_instrument_bank_bnk (out);
-      out = NULL;
-    }
+    if (out != NULL) free_instrument_bank_bnk (out);
     if (error != NULL) *error = result_error;
   }
 

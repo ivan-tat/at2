@@ -4,16 +4,17 @@
 // SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// index: 0..fin_bank->capacity-1
-static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index, const fin_bank_t *fin_bank)
+// index: 0..ib->capacity-1
+static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
+                                         const instrument_bank_fib_t *ib)
 {
   String_t s, t;
 /*
   char dname[8+1];
 */
-  char iname[INSTRUMENT_NAME_MAX_FMK+1];
+  char name[INSTRUMENT_NAME_MAX_FMK+1];
   char type[5+1];
-  const struct fin_bank_item_t *item = &fin_bank->items[index];
+  const instrument_bank_record_fib_t *item = &ib->list[index];
 
   static const char _perc_voice[5][2+1] = { "BD", "SD", "TT", "TC", "HH" };
 
@@ -29,8 +30,8 @@ static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
 
   // instrument name
   t = CutStr (StrToString ((String *)&s, item->name, sizeof (item->name) - 1));
-  s = ExpStrR ((String *)&t, sizeof (iname) - 1, ' ');
-  StringToStr (iname, (String *)&s, sizeof (iname) - 1);
+  s = ExpStrR ((String *)&t, sizeof (name) - 1, ' ');
+  StringToStr (name, (String *)&s, sizeof (name) - 1);
 
   // type
   if (item->ins.perc_voice == 0)
@@ -46,7 +47,7 @@ static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
       "%5"PRIu16". %s%s%s  %02"PRIX8"%02"PRIX8" %02"PRIX8"%02"PRIX8" %02"PRIX8"%02"PRIX8" %02"PRIX8"%02"PRIX8" %02"PRIX8"%02"PRIX8" %02"PRIX8"  %s",
       index + 1,
       item->available ? "~" : "",
-      iname,
+      name,
       item->available ? "~" : "",
       item->ins.fm_data.AM_VIB_EG_carrier,
       item->ins.fm_data.AM_VIB_EG_modulator,
@@ -64,5 +65,5 @@ static int fib_file_loader_get_item_str (char *dst, size_t size, uint16_t index,
     return snprintf (dst, size,
       "%5"PRIu16". %s  ---- ---- ---- ---- ---- --  -",
       index + 1,
-      iname);
+      name);
 }

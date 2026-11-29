@@ -41,7 +41,7 @@ void test_instrument_alt2 (temp_instrument_t *dst, UNUSED uint8_t chan, ExtKeyCo
 #endif // GO32
 
   if      (strcmp (ext, "bnk") == 0) loader_status = load_instrument_from_bank_bnk (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
-  else if (strcmp (ext, "fib") == 0) loader_status = fib_file_loader_alt (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
+  else if (strcmp (ext, "fib") == 0) loader_status = load_instrument_from_bank_fib (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
   else if (strcmp (ext, "ibk") == 0) loader_status = ibk_file_loader_alt (dst, instdata_source, Str2num ((String *)&basename, 10), &error);
   else
     loader_status = 1;

@@ -35,7 +35,7 @@ __inline__ uint32_t byteswap_uint32(uint32_t x) { return (x>>24)+((x&0xFF0000)>>
 
 #define MK_UINT8(a,b,c,d,e,f,g,h) (a+b*2+c*4+d*8+e*16+f*32+g*64+h*128)
 #if i386||_X86_||__x86_64
-#define MK_UINT32(a,b,c,d) ((a)+((b)<<8)+((c)<<16)+((d)<<24))
+#define MK_UINT32(a,b,c,d) ((uint32_t)(a)+((uint32_t)(b)<<8)+((uint32_t)(c)<<16)+((uint32_t)(d)<<24))
 #endif // i386||_X86_||__x86_64
 
 typedef uint8_t CharSet_t[32];

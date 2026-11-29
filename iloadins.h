@@ -39,24 +39,23 @@ int8_t load_instrument_from_bank_bnk (temp_instrument_t *dst, const String *fnam
 #define INSTRUMENT_DOS_NAME_MAX_FMK 12 // w/o terminating NUL
 #define INSTRUMENT_NAME_MAX_FMK 27 // w/o terminating NUL
 
-typedef struct
-{
+typedef struct {
+  bool available;
+  char dos_name[INSTRUMENT_DOS_NAME_MAX_FMK+1];
+  char name[INSTRUMENT_NAME_MAX_FMK+1];
+  tADTRACK2_INS ins;
+} instrument_bank_record_fib_t;
+
+typedef struct {
   uint16_t capacity;
   uint16_t count;
-  struct fin_bank_item_t
-  {
-    bool available;
-    char dos_name[INSTRUMENT_DOS_NAME_MAX_FMK+1];
-    char name[INSTRUMENT_NAME_MAX_FMK+1];
-    tADTRACK2_INS ins;
-  } *items;
-} fin_bank_t;
+  instrument_bank_record_fib_t *list;
+} instrument_bank_fib_t;
 
-fin_bank_t *fin_bank_new (uint16_t capacity, char **error);
-void fin_bank_free (fin_bank_t *fin_bank);
-fin_bank_t *load_fin_bank (const String *fname, char **error);
-
-int8_t fib_file_loader_alt (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
+instrument_bank_fib_t *new_instrument_bank_fib (uint16_t capacity, char **error);
+void free_instrument_bank_fib (instrument_bank_fib_t *fin_bank);
+int8_t load_instrument_bank_fib (instrument_bank_fib_t **dst, const String *fname, char **error);
+int8_t load_instrument_from_bank_fib (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
 // IBK (Sound Blaster Instrument Bank)
 
