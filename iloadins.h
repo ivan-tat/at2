@@ -53,29 +53,29 @@ typedef struct {
 } instrument_bank_fib_t;
 
 instrument_bank_fib_t *new_instrument_bank_fib (uint16_t capacity, char **error);
-void free_instrument_bank_fib (instrument_bank_fib_t *fin_bank);
+void free_instrument_bank_fib (instrument_bank_fib_t *self);
 int8_t load_instrument_bank_fib (instrument_bank_fib_t **dst, const String *fname, char **error);
 int8_t load_instrument_from_bank_fib (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
 // IBK (Sound Blaster Instrument Bank)
 
-#define SBI_BANK_CAPACITY 128
+#define INSTRUMENT_NAME_MAX_IBK 9
+#define INSTRUMENT_BANK_CAPACITY_IBK 128
 
-typedef struct
-{
+typedef struct {
+  bool available;
+  char name[INSTRUMENT_NAME_MAX_IBK];
+  tADTRACK2_INS ins;
+} instrument_bank_record_ibk_t;
+
+typedef struct {
   uint8_t count;
-  struct sbi_bank_item_t
-  {
-    bool available;
-    char name[8+1];
-    tADTRACK2_INS ins;
-  } items[SBI_BANK_CAPACITY];
-} sbi_bank_t;
+  instrument_bank_record_ibk_t list[INSTRUMENT_BANK_CAPACITY_IBK];
+} instrument_bank_ibk_t;
 
-sbi_bank_t *sbi_bank_new (char **error);
-void sbi_bank_free (sbi_bank_t *sbi_bank);
-sbi_bank_t *load_sbi_bank (const String *fname, char **error);
-
-int8_t ibk_file_loader_alt (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
+instrument_bank_ibk_t *new_instrument_bank_ibk (char **error);
+void free_instrument_bank_ibk (instrument_bank_ibk_t *self);
+int8_t load_instrument_bank_ibk (instrument_bank_ibk_t **dst, const String *fname, char **error);
+int8_t load_instrument_from_bank_ibk (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
 #endif // !DEFINED(ILOADINS_H)

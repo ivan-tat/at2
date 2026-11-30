@@ -33,30 +33,13 @@
 #include "formats/fib/load_instrument_bank_fib.c"
 #include "formats/fib/load_instrument_from_bank_fib.c"
 
-// IBK (Sound Blaster Instrument Bank)
-
-static const char GCC_ATTRIBUTE((nonstring)) ibk_id[4] = { "IBK\x1A" };
-
-#pragma pack(push, 1)
-typedef struct
-{
-  struct
-  {
-    ins_fm_data_standard_t fm_data;
-    uint8_t perc_voice;
-    uint8_t unused[4];
-  } instruments[SBI_BANK_CAPACITY];
-  char names[SBI_BANK_CAPACITY][8+1];
-} ibk_t;
-#pragma pack(pop)
-
-#include "iloadins/ibk_new.c" // static
-#include "iloadins/ibk_free.c" // static
-#include "iloadins/load_ibk.c" // static
-
-#include "iloadins/sbi_bank_new.c"
-#include "iloadins/sbi_bank_free.c"
-#include "iloadins/import_sbi_bank_from_ibk.c" // static
-#include "iloadins/load_sbi_bank.c"
-
-#include "iloadins/ibk_file_loader_alt.c"
+#include "formats/ibk.h"
+#include "formats/ibk/get_ins_name_ibk.c" // static
+#include "formats/ibk/new_ins_bank_ibk.c" // static
+#include "formats/ibk/free_ins_bank_ibk.c" // static
+#include "formats/ibk/load_ins_bank_ibk.c" // static
+#include "formats/ibk/new_instrument_bank_ibk.c"
+#include "formats/ibk/free_instrument_bank_ibk.c"
+#include "formats/ibk/get_instrument_bank_ibk.c" // static
+#include "formats/ibk/load_instrument_bank_ibk.c"
+#include "formats/ibk/load_instrument_from_bank_ibk.c"

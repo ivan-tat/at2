@@ -52,6 +52,7 @@ int8_t load_instrument_from_bank_fib (temp_instrument_t *dst, const String *_fna
   dst->use_macro = false;
 
   // instrument data
+  memset (&dst->ins1.fm, 0, sizeof (dst->ins1.fm));
   get_ins_data_fmk (&dst->ins1.fm, &data.fm_data);
 
   // instrument name

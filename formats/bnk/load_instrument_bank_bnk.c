@@ -30,6 +30,8 @@ int8_t load_instrument_bank_bnk (instrument_bank_bnk_t **dst, const String *fnam
 
   if ((result = load_ins_bank_bnk (&in, fname, &result_error)) != 0) goto _exit;
 
+  result = -4;
+
   if ((out = get_instrument_bank_bnk (in, &result_error)) == NULL) goto _exit;
 
   free_ins_bank_bnk (in);

@@ -4,16 +4,28 @@
 // SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Returns:
-//   * 0: success.
-//   * -1: error occurred, error description in `error'.
-//   * 1: canceled by user.
+// In:
+//   * `error' may be NULL.
+//
+// On success:
+//   * Returns 0.
+//   * `dst' points to a loaded instrument.
+//   * `*error' is untouched.
+// On error:
+//   * Returns:
+//     1: canceled by user.
+//     -1: open/read error.
+//     -2: unknown file format.
+//     -3: unsupported file format version.
+//     -4: format is supported.
+//   * `*dst' is untouched.
+//   * `*error' (if `error' is set) is set to error description.
 int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **error)
 {
-  int8_t result = -1; // return value
+  int8_t result = -1;
   progress_window_t progress_win;
   progress_callback_t *progress = NULL;
-  sbi_bank_t *sbi_bank = NULL;
+  instrument_bank_ibk_t *ib = NULL;
   String (*queue)[][IBK_HEADER_STR_MAX+1] = NULL; // TODO: use structure and pass it to `Menu()'
   uint16_t index;
   void (*old_external_proc) (void);
@@ -44,12 +56,12 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
   progress->value = 100 + 100; // +100=100% loaded, +100=100% processed
   progress->update (progress, 0, -1);
 
-  if ((sbi_bank = load_sbi_bank (fname, error)) == NULL) goto _exit;
+  if (load_instrument_bank_ibk (&ib, fname, error)) goto _exit;
 
   snprintf (progress->msg, sizeof (progress->msg), "%s", "Processing data from bank file...");
   progress->update (progress, 100, 1);
 
-  if ((queue = malloc ((IBK_HEADER_LINES + SBI_BANK_CAPACITY) * sizeof ((*queue)[0]))) == NULL) goto _err_malloc;
+  if ((queue = malloc ((IBK_HEADER_LINES + INSTRUMENT_BANK_CAPACITY_IBK) * sizeof ((*queue)[0]))) == NULL) goto _err_malloc;
 
   for (uint_least8_t i = 0; i < IBK_HEADER_LINES; i++)
   {
@@ -61,8 +73,8 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
     CopyString ((*queue)[i], (String *)&t, sizeof ((*queue)[0]) - 1);
   }
 
-  sbi_bank->count = 0; // clear (it was valid, but we want to do it again with user interaction)
-  for (index = 0; index < SBI_BANK_CAPACITY; index++)
+  ib->count = 0; // clear (it was valid, but we want to do it again with user interaction)
+  for (index = 0; index < INSTRUMENT_BANK_CAPACITY_IBK; index++)
   {
     char s[sizeof ((*queue)[0])];
 
@@ -74,16 +86,16 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
         if (fkey == kESC) break;
       }
 
-      progress->update (progress, 100 + 100 * (index + 1) / SBI_BANK_CAPACITY, 1);
+      progress->update (progress, 100 + 100 * (index + 1) / INSTRUMENT_BANK_CAPACITY_IBK, 1);
     }
 
     // item string
-    ibk_file_loader_get_item_str (s, sizeof (s), index, sbi_bank);
+    ibk_file_loader_get_item_str (s, sizeof (s), index, ib);
     StrToString ((*queue)[IBK_HEADER_LINES + index], s, sizeof ((*queue)[0]) - 1);
 
-    if (sbi_bank->items[index].available) sbi_bank->count++; // count
+    if (ib->list[index].available) ib->count++; // count
   }
-  // `index' is now a total number of instruments including unavailable (<= SBI_BANK_CAPACITY)
+  // `index' is now a total number of instruments including unavailable (<= INSTRUMENT_BANK_CAPACITY_IBK)
 
   progress->update (progress, 100 + 100, 1);
   // delay for awhile to show progress bar
@@ -94,15 +106,15 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
 #endif // !GO32
   progress_window_close (&progress_win);
 
-  if (sbi_bank->count == 0) goto _err_empty;
+  if (ib->count == 0) goto _err_empty;
 
   {
     char s[63+1];
 
-    if (index == sbi_bank->count)
-      snprintf (s, sizeof (s), "~[~%d~/%d]~", index, SBI_BANK_CAPACITY);
+    if (index == ib->count)
+      snprintf (s, sizeof (s), "~[~%d~/%d]~", index, INSTRUMENT_BANK_CAPACITY_IBK);
     else
-      snprintf (s, sizeof (s), "[%d]~[%d/%d]~", sbi_bank->count, index, SBI_BANK_CAPACITY);
+      snprintf (s, sizeof (s), "[%d]~[%d/%d]~", ib->count, index, INSTRUMENT_BANK_CAPACITY_IBK);
 
     StrToString (mn_environment.context, s, sizeof (mn_environment.context) - 1);
   }
@@ -126,18 +138,18 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
     StrToString ((String *)&s, " ", sizeof (s) - 1);
     AppendString ((String *)&s, (String *)&t, sizeof (s) - 1);
     AppendString ((String *)&s, StrToString ((String *)&t, " ", sizeof (t) - 1), sizeof (s) - 1);
-    index = Menu (queue, 1, 1, min (1, get_bank_position (fname, SBI_BANK_CAPACITY)),
+    index = Menu (queue, 1, 1, min (1, get_bank_position (fname, INSTRUMENT_BANK_CAPACITY_IBK)),
                   sizeof ((*queue)[0]) - 1, ysize, IBK_HEADER_LINES + index, (String *)&s) - 1;
   }
 
-  add_bank_position (fname, SBI_BANK_CAPACITY, IBK_HEADER_LINES + index + 1);
+  add_bank_position (fname, INSTRUMENT_BANK_CAPACITY_IBK, IBK_HEADER_LINES + index + 1);
   mn_environment.ext_proc = old_external_proc;
   mn_setting.topic_len = old_topic_len;
   mn_setting.cycle_moves = old_cycle_moves;
 
   if (mn_environment.keystroke == kENTER)
   {
-    const struct sbi_bank_item_t *item = &sbi_bank->items[index];
+    const instrument_bank_record_ibk_t *item = &ib->list[index];
 
     dst->four_op = false;
     dst->use_macro = false;
@@ -155,7 +167,7 @@ int8_t ibk_file_loader (temp_instrument_t *dst, const String *fname, char **erro
 
 _exit:
   if (progress_win.opened) progress_window_close (&progress_win);
-  if (sbi_bank != NULL) sbi_bank_free (sbi_bank);
+  if (ib != NULL) free_instrument_bank_ibk (ib);
   if (queue != NULL) free (queue);
 
   DBG_LEAVE (); //EXIT //ibk_file_loader

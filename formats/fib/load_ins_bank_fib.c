@@ -9,7 +9,7 @@
 //
 // On success:
 //   * Returns 0.
-//   * `*dst' holds the data, `*dst->count'=0 (undefined).
+//   * `*dst' points to a loaded instrument bank, `*dst->count'=0 (undefined).
 //   * `*error' is untouched.
 // On error:
 //   * Returns:

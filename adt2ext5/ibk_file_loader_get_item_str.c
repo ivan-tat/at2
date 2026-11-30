@@ -1,15 +1,16 @@
 // This file is part of Adlib Tracker II (AT2).
 //
 // SPDX-FileType: SOURCE
-// SPDX-FileCopyrightText: 2014-2025 The Adlib Tracker 2 Authors
+// SPDX-FileCopyrightText: 2014-2026 The Adlib Tracker 2 Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-static int ibk_file_loader_get_item_str (char *dst, size_t size, uint8_t index, const sbi_bank_t *sbi_bank)
+static int ibk_file_loader_get_item_str (char *dst, size_t size, uint8_t index,
+                                         const instrument_bank_ibk_t *sbi_bank)
 {
   String_t s, t; // at most 8+1 bytes each
   char iname[8+1];
   char type[15+1];
-  const struct sbi_bank_item_t *item = &sbi_bank->items[index];
+  const instrument_bank_record_ibk_t *item = &sbi_bank->list[index];
 
   static const char _perc_voice[5][2+1] = { "BD", "SD", "TT", "TC", "HH" };
 

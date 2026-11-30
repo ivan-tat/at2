@@ -30,6 +30,8 @@ int8_t load_instrument_bank_fib (instrument_bank_fib_t **dst, const String *fnam
 
   if ((result = load_ins_bank_fib (&in, fname, &result_error)) != 0) goto _exit;
 
+  result = -4;
+
   if ((out = get_instrument_bank_fib (in, &result_error)) == NULL) goto _exit;
 
   free_ins_bank_fib (in);
