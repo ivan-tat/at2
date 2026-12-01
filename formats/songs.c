@@ -58,6 +58,30 @@
 #include "formats/a2m/load_patterns_a2m_v5.c" // static
 #include "formats/a2m/load_patterns_a2m_v9.c" // static
 #include "formats/a2m/load_song_a2m.c"
+#if !ADT2PLAY
+#include "formats/a2m/put_string_a2m.c" // static
+#include "formats/a2m/put_song_name_a2m_v1.c" // static
+#include "formats/a2m/put_composer_a2m_v1.c" // static
+#include "formats/a2m/put_ins_names_a2m_v9.c" // static
+#include "formats/a2m/put_ins_fm_data_a2m_v1.c" // static
+#include "formats/a2m/put_ins_data_a2m_v9.c" // static
+#include "formats/a2m/put_ins_macro_a2m_v9.c" // static
+#include "formats/a2m/put_arp_macro_a2m_v9.c" // static
+#include "formats/a2m/put_vib_macro_a2m_v9.c" // static
+#include "formats/a2m/put_macro_a2m_v9.c" // static
+#include "formats/a2m/put_dis_fmreg_col_a2m_v11.c" // static
+#include "formats/a2m/put_ins_4op_data_a2m_v12.c" // static
+#include "formats/a2m/put_chan_4op_flags_a2m_v10.c" // static
+#include "formats/a2m/put_chan_flags_a2m_v13.c" // static
+#include "formats/a2m/put_pat_order_a2m_v1.c" // static
+#include "formats/a2m/put_pat_names_a2m_v11.c" // static
+#include "formats/a2m/put_pat_data_a2m_v9.c" // static
+#include "formats/a2m/put_flags_a2m_v9.c" // static
+#include "formats/a2m/pack_a2m.c" // static
+#include "formats/a2m/save_block_0_a2m_v14.c" // static
+#include "formats/a2m/save_patterns_a2m_v9.c" // static
+#include "formats/a2m/save_song_a2m.c"
+#endif // !ADT2PLAY
 
 #include "formats/a2t.h"
 #include "formats/a2t/load_ins_data_a2t_v1.c" // static
@@ -70,6 +94,14 @@
 #include "formats/a2t/load_block_0_a2t_v14.c" // static
 #include "formats/a2t/load_pat_order_a2t_v1.c" // static
 #include "formats/a2t/load_song_a2t.c"
+#if !ADT2PLAY
+#include "formats/a2t/save_pat_order_a2t_v1.c" // static
+#include "formats/a2t/save_ins_macros_a2t_v9.c" // static
+#include "formats/a2t/save_macros_a2t_v9.c" // static
+#include "formats/a2t/save_dis_fmreg_col_a2t_v11.c" // static
+#include "formats/a2t/save_block_0_a2t_v14.c" // static
+#include "formats/a2t/save_song_a2t.c"
+#endif // !ADT2PLAY
 
 static uint8_t dec2hex (uint8_t dec)
 {

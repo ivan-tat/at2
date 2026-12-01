@@ -57,7 +57,6 @@ SRCS=\
  go32/dpmi.c\
  go32/iss_tim.c\
  go32/VGA.c\
- iloadins.c\
  parserio.c\
  pascal.c\
  pascal/dos.c\

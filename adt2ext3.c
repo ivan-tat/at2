@@ -43,7 +43,7 @@
 #if !ADT2PLAY
 #include "formats/patterns.c"
 #include "formats/instruments.c"
-#include "iloadins.c"
+#include "formats/instrument_banks.c"
 
 // test_instrument_alt, test_instrument_alt2
 

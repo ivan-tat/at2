@@ -32,4 +32,9 @@ int8_t load_song_rad (const String *_fname, void **desc, progress_callback_t *pr
 int8_t load_song_s3m (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 int8_t load_song_sat (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 
+#if !ADT2PLAY
+int8_t save_song_a2m (const String *_fname, tFIXED_SONGDATA *song, progress_callback_t *progress, char **error);
+int8_t save_song_a2t (const String *_fname, tFIXED_SONGDATA *song, progress_callback_t *progress, char **error);
+#endif // !ADT2PLAY
+
 #endif // !DEFINED(FORMATS_SONGS_H)

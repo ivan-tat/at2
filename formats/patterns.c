@@ -13,3 +13,6 @@
 #include "formats/a2p/load_pattern_a2p_v9.c" // static
 #include "formats/a2p/load_pattern_a2p_v10.c" // static
 #include "formats/a2p/load_pattern_a2p.c"
+#include "formats/a2p/pack_a2p.c" // static
+#include "formats/a2p/save_pattern_a2p_v10.c" // static
+#include "formats/a2p/save_pattern_a2p.c"

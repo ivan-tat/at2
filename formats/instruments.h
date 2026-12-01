@@ -19,4 +19,9 @@ int8_t load_instrument_ins (temp_instrument_t *dst, const String *fname, progres
 int8_t load_instrument_sbi (temp_instrument_t *dst, const String *fname, progress_callback_t *progress, char **error);
 int8_t load_instrument_sgi (temp_instrument_t *dst, const String *fname, progress_callback_t *progress, char **error);
 
+#if !ADT2PLAY
+int8_t save_instrument_a2i (const String *_fname, tFIXED_SONGDATA *song, unsigned idx, progress_callback_t *progress, char **error);
+int8_t save_instrument_a2f (const String *_fname, tFIXED_SONGDATA *song, unsigned idx, progress_callback_t *progress, char **error);
+#endif // !ADT2PLAY
+
 #endif // !defined(FORMATS_INSTRUMENTS_H)

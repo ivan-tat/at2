@@ -13,4 +13,8 @@
 
 int8_t load_pattern_a2p (const String *_fname, progress_callback_t *progress, uint8_t *state, char **error);
 
+#if !ADT2PLAY
+int8_t save_pattern_a2p (const String *_fname, tFIXED_SONGDATA *song, unsigned idx, progress_callback_t *progress, char **error);
+#endif // !ADT2PLAY
+
 #endif // !DEFINED(FORMATS_PATTERNS_H)

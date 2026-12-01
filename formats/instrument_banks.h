@@ -8,10 +8,13 @@
 
 #pragma once
 
-#ifndef ILOADINS_H
-#define ILOADINS_H 1
+#ifndef FORMATS_INSTRUMENT_BANKS_H
+#define FORMATS_INSTRUMENT_BANKS_H 1
 
-///--- Instrument banks ---///
+#if !ADT2PLAY
+int8_t save_instrument_bank_a2b (const String *_fname, tFIXED_SONGDATA *song, progress_callback_t *progress, char **error);
+int8_t save_instrument_bank_a2w (const String *_fname, tFIXED_SONGDATA *song, progress_callback_t *progress, char **error);
+#endif // !ADT2PLAY
 
 // BNK (bank)
 
@@ -78,4 +81,4 @@ void free_instrument_bank_ibk (instrument_bank_ibk_t *self);
 int8_t load_instrument_bank_ibk (instrument_bank_ibk_t **dst, const String *fname, char **error);
 int8_t load_instrument_from_bank_ibk (temp_instrument_t *dst, const String *fname, uint16_t idx, char **error);
 
-#endif // !DEFINED(ILOADINS_H)
+#endif // !defined(FORMATS_INSTRUMENT_BANKS_H)

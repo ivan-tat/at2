@@ -23,7 +23,7 @@
 #if !ADT2PLAY
 #include "formats/patterns.h"
 #include "formats/instruments.h"
-#include "iloadins.h"
+#include "formats/instrument_banks.h"
 
 void test_instrument_alt (uint8_t chan, ExtKeyCode fkey,
                           bool loadMacros, bool bankSelector, bool loadArpVib,

@@ -39,11 +39,16 @@ typedef struct {
 //get_ins_data_standard()
 
 #if !ADT2PLAY
+//calc_packed_limit()
+
 //_block_sizes_crc16()
 #endif // !ADT2PLAY
 //_block_sizes_crc32()
 
 //next_progress_step()
+#if !ADT2PLAY
+//next_saver_step()
+#endif // !ADT2PLAY
 
 #pragma pack(pop)
 

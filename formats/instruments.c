@@ -17,6 +17,13 @@
 #include "formats/a2i/load_block_0_a2i_v9.c" // static
 #include "formats/a2i/load_block_0_a2i_v10.c" // static
 #include "formats/a2i/load_instrument_a2i.c"
+#if !ADT2PLAY
+#include "formats/a2i.h"
+#include "formats/a2i/put_ins_a2i_v9.c" // static
+#include "formats/a2i/pack_a2i.c" // static
+#include "formats/a2i/save_block_0_a2i_v10.c" // static
+#include "formats/a2i/save_instrument_a2i.c"
+#endif // !ADT2PLAY
 
 #include "formats/a2f.h"
 #include "formats/a2f/unpack_a2f.c" // static
@@ -25,6 +32,13 @@
 #include "formats/a2f/load_block_0_a2f_v1.c" // static
 #include "formats/a2f/load_block_0_a2f_v2.c" // static
 #include "formats/a2f/load_instrument_a2f.c"
+#if !ADT2PLAY
+#include "formats/a2f/put_ins_macro_a2f_v1.c" // static
+#include "formats/a2f/put_ins_a2f_v1.c" // static
+#include "formats/a2f/pack_a2f.c" // static
+#include "formats/a2f/save_block_0_a2f_v2.c" // static
+#include "formats/a2f/save_instrument_a2f.c"
+#endif // !ADT2PLAY
 
 #include "formats/cif.h"
 #include "formats/cif/get_ins_cif.c" // static

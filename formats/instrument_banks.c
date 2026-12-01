@@ -6,9 +6,19 @@
 
 // This file is included in `adt2ext3.c'
 
-///--- Instrument banks ---///
-
 #define MAX_TIMBRES 4096
+
+#include "formats/a2b.h"
+#include "formats/a2b/pack_a2b.c" // static
+#include "formats/a2b/save_block_0_a2b_v10.c" // static
+#include "formats/a2b/save_instrument_bank_a2b.c"
+
+#include "formats/a2w.h"
+#include "formats/a2w/pack_a2w.c" // static
+#include "formats/a2w/save_macros_a2w_v1.c" // static
+#include "formats/a2w/save_dis_fmreg_col_a2w_v2.c" // static
+#include "formats/a2w/save_block_0_a2w_v3.c" // static
+#include "formats/a2w/save_instrument_bank_a2w.c"
 
 #include "formats/bnk.h"
 #include "formats/bnk/get_ins_name_bnk.c" // static
