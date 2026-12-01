@@ -7,7 +7,6 @@
 // This file is included in `adt2ext3.c'
 
 #if !ADT2PLAY
-#include "formats/adjust_macro_speedup_with_notice.c" // HINT: static
 #include "formats/_save_instrument_marks.c" // static
 #include "formats/_restore_instrument_marks.c" // static
 #include "formats/_save_pattern_marks.c" // static
